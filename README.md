@@ -1,59 +1,24 @@
-# 3D Manufacturing ML
+# Predicting milling parameters in dental manufacturing
 
-Machine learning project focused on analyzing manufacturing and 3D-related data to predict process parameters using Python and scikit-learn.
+Can manufacturing data help estimate the settings used in computer-aided milling? Our academic team at TH Augsburg explored this question as a regression problem. The targets were numerical milling parameters used in dental manufacturing.
 
-## Project Overview
+## My contribution
 
-This project explores the application of machine learning to a real-world manufacturing use case. The goal is to analyze manufacturing data and develop regression models that can predict relevant process parameters.
+I prepared the manufacturing data, engineered input features, and evaluated regression models. I compared linear regression, random forest, and XGBoost to explore how model choice affected predictions. The project also explored ridge regression.
 
-The project combines data preprocessing, feature engineering, exploratory analysis, machine learning, and model evaluation.
+## Modeling approach
 
-## ML Workflow
+| Model | Reason for including it |
+| --- | --- |
+| Linear regression | Provides a simple reference for relating input features to a numerical target. |
+| Ridge regression | Tests a linear model with a penalty on large coefficients. |
+| Random forest | Captures nonlinear relationships by averaging predictions from multiple trees. |
+| XGBoost | Builds trees sequentially to improve predictions across boosting rounds. |
 
-1. Data preparation and cleaning
-2. Exploratory data analysis
-3. Feature engineering
-4. Selection of relevant input features
-5. Training regression models
-6. Model evaluation and comparison
-7. Analysis and interpretation of prediction results
+**Tools** · Python, pandas, NumPy, scikit-learn, XGBoost, Matplotlib, and Git.
 
-## Models
+## Public materials
 
-The project explores several regression approaches, including:
+This repository documents the project and its modeling approach. Project restrictions limit publication of the original dataset and parts of the implementation. Reproducing the original model comparison requires those materials.
 
-- Linear Regression
-- Ridge Regression
-- Random Forest Regression
-- XGBoost
-
-## Technologies
-
-- Python
-- Pandas
-- NumPy
-- scikit-learn
-- Matplotlib
-- Git
-
-## Key Skills
-
-- Machine Learning
-- Regression Analysis
-- Data Preprocessing
-- Feature Engineering
-- Model Evaluation
-- Manufacturing Data Analysis
-- 3D Data Analysis
-
-## Project Context
-
-The project was developed in an academic setting and works with manufacturing-related data. It gave me practical experience applying a complete machine-learning workflow to a real engineering problem.
-
-Due to project and data restrictions, the original dataset and some implementation files are not publicly available.
-
-## Author
-
-Mohamed Abdelghany  
-B.Sc. International Information Systems  
-Augsburg University of Applied Sciences
+[Mohamed Abdelghany · GitHub profile](https://github.com/mohamedyousry846)
