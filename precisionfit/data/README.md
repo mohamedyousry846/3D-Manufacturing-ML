@@ -1,0 +1,1 @@
+Place the authorized experimental workbook here locally as `Zahn_26.xlsx`. Keep the workbook private. Use one sheet per specimen, named for its taper angle, wall height, and specimen identifier (for example, `0° 3mm P1`). Cell B1 must contain `Initial`, with the repeated numeric force readings below it in column B.
