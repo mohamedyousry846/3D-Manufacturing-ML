@@ -1,13 +1,27 @@
-# PrecisionFit | Predicting friction force in telescopic crowns
+# PrecisionFit
 
-How much initial friction force does a telescopic dental crown produce? In this TH Augsburg semester project, I used two geometric measurements, taper angle and wall height, to predict the mean magnitude of the initial force in newtons.
+**Predicting initial friction force in telescopic dental crowns**
 
-## My contribution
+Can two measurements of a crown predict its initial friction force? In this TH Augsburg semester project, I used taper angle and wall height to estimate force in newtons. I prepared the specimen-level dataset, implemented four regression models, compared their errors, and documented the results.
 
-I prepared the specimen-level dataset from repeated force measurements, implemented four regression models, compared their errors, and documented the results. The experiment included 24 specimens across six geometry configurations.
+[Training script](precisionfit/src/train.py) · [Interactive notebook](precisionfit/notebooks/friction_prediction.ipynb) · [Run locally](precisionfit/README.md)
 
-## Public implementation
+## Study design
 
-The [PrecisionFit folder](precisionfit/) contains a portfolio reconstruction. The [training script](precisionfit/src/train.py) averages the absolute initial readings for each specimen and compares linear regression, ridge regression, random forest, and XGBoost using leave-one-specimen-out cross-validation. It reports mean absolute error and root mean squared error in newtons.
+| Component | Method |
+| --- | --- |
+| Experiment | 24 specimens across six geometry configurations |
+| Prediction target | Mean absolute value of the repeated initial force readings for each specimen |
+| Baselines | Linear regression and ridge regression |
+| Tree-based models | Random forest and XGBoost |
+| Evaluation | Hold out one specimen, train on the others, and predict its force. Repeat for every specimen. |
 
-Other specimens with the same geometry can appear in the training folds. Accuracy on previously unseen geometries remains an open question. The experimental workbook is private.
+## Reading the comparison
+
+The script ranks models by mean absolute error (MAE), the average distance between a prediction and its measured value in newtons. It also reports root mean squared error (RMSE), which gives larger misses more weight. A run produces a CSV with both metrics and a chart comparing MAE across the four models.
+
+Specimens sharing the same geometry can appear in both training and evaluation. The comparison measures how well the models predict another specimen within the studied designs. Testing performance on a new geometry would require holding out an entire configuration or collecting independent measurements.
+
+## Reproducing the analysis
+
+The public code reconstructs my modeling workflow. The experimental workbook is private. With an authorized copy, follow the [setup instructions](precisionfit/README.md) and [worksheet format](precisionfit/data/README.md) to generate the comparison.
