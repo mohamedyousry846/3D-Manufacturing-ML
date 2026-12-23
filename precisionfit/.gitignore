@@ -1,8 +1,2 @@
-*.xlsx
-*.xls
 /data/*
 !/data/README.md
-/results/local/
-__pycache__/
-.ipynb_checkpoints/
-.venv/

@@ -1,0 +1,16 @@
+# Private data and local outputs, including runs from the repository root.
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.parquet
+*.pkl
+*.joblib
+.env*
+results/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.streamlit/
+.DS_Store
