@@ -1,12 +1,12 @@
 # PrecisionFit · Predicting initial friction force
 
-Can two crown dimensions predict how much force it takes to separate two telescopic crowns? This TH Augsburg semester project uses **taper angle** and **wall height** to estimate initial friction force in newtons. The practical question is whether a prediction holds up when a manufacturer tries a new design.
+How well can we estimate the initial friction force of a telescopic crown from its taper angle and wall height? In my TH Augsburg semester project, I compared four regression models for this task. In the public reconstruction, I use synthetic data to measure how the error changes when the test crown has a combination of dimensions absent from training.
 
 [Run the analysis](precisionfit/README.md) · [Explore the notebook](precisionfit/notebooks/friction_prediction.ipynb) · [Review the validation code](precisionfit/src/evaluation.py)
 
 ## Two different prediction tasks
 
-A repeated force reading is not another crown. The loader averages the **absolute** initial readings for each physical specimen. This gives each specimen equal weight, even if one has more readings. The original study covered 24 specimens in six geometries. Its workbook and experimental outputs remain private.
+I use one row per physical specimen. The loader takes the absolute value of each initial force reading in newtons, then averages those values within the specimen. This gives each crown the same weight in the error calculation, even if some were measured more often. The original study covered 24 specimens in six geometries. Its measurements and results remain private.
 
 | What will be different next time? | What stays out of training? | What the score can tell us |
 |---|---|---|
@@ -26,13 +26,13 @@ python src/train.py --demo
 python -m streamlit run src/demo.py
 ```
 
-The app uses a seeded, invented dataset of 36 specimens across 12 designs. Change the holdout, inspect residuals, and download the synthetic predictions. No workbook or account is required.
+The generator creates five readings for each of 36 specimens, with three specimens per design. In the app, switch between the two tests and inspect the residuals. You can download the synthetic predictions without a workbook or account.
 
 ![Synthetic experiment comparing held-out errors and observed versus predicted force](precisionfit/docs/synthetic-comparison.png)
 
 ## What the public example shows
 
-These are **synthetic results only**. They demonstrate how the split affects a comparison. They cannot establish accuracy for manufactured crowns.
+The table reports mean absolute error (MAE), root mean squared error (RMSE) and R² on **synthetic data**. Each score uses one held-out prediction per specimen.
 
 | Model | Specimen MAE (N) | Geometry MAE (N) | Geometry RMSE (N) | Geometry R² |
 |---|---:|---:|---:|---:|
@@ -43,7 +43,9 @@ These are **synthetic results only**. They demonstrate how the split affects a c
 | Random forest | 0.804 | 3.785 | 4.372 | 0.118 |
 | XGBoost | 0.601 | 1.901 | 2.650 | 0.676 |
 
-XGBoost has the lowest geometry MAE. Quadratic ridge has lower RMSE, so the ranking changes when we give large misses more weight. Random forest looks strong on familiar geometries but its error more than quadruples on unseen designs. A model chosen on these folds still needs independent validation.
+For random forest, MAE rises from 0.804 N to 3.785 N. When we leave out one specimen, the model can train on the other two specimens of that design. Leaving out all three also reduces the training set from 35 to 33 specimens. The difference in error therefore combines a change in design coverage with a change in training size.
+
+For unseen designs, XGBoost has the lowest MAE (1.901 N). Ridge regression with quadratic terms has the lowest RMSE (2.545 N). Squaring the residuals gives larger misses more weight, so the choice of metric matters. These results describe the generator. Accuracy on manufactured crowns remains an open question.
 
 ## Workflow and contribution
 
@@ -51,7 +53,7 @@ I prepared the specimen-level dataset, implemented and compared linear regressio
 
 1. [Validate the inputs](precisionfit/src/specimens.py) with openpyxl and aggregate them with NumPy and pandas. Neither identifiers nor reading counts enter the feature matrix.
 2. [Fit each model](precisionfit/src/evaluation.py) on identical splits. The exploratory ridge pipeline expands two inputs into five terms and learns scaling inside each training fold.
-3. [Score held-out predictions](precisionfit/src/train.py) in a single vector per model and task. R² is undefined for a single observation. A negative pooled R² indicates larger squared error than predicting the full evaluation mean.
+3. [Score held-out predictions](precisionfit/src/train.py) in a single vector per model and task. R² is undefined for a single observation. A negative pooled R² means that the sum of squared errors exceeds that of a constant prediction equal to the full evaluation mean. The baseline in the table uses the mean of each training fold.
 4. [Inspect residuals](precisionfit/src/demo.py) and compare training error with held-out MAE. Large gaps can point to overfitting or a shift in the input distribution.
 
-The study concerns initial friction. It does not measure long-term wear, optimize milling settings, or establish clinical suitability. The next experiment should reserve new geometries and production batches before choosing a model.
+The target is initial friction. The study leaves wear, milling settings and clinical suitability untested. To assess a model chosen from these comparisons, I would reserve new geometries and production batches before model selection.
