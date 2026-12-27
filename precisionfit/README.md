@@ -16,13 +16,17 @@ python src/train.py --demo
 python -m streamlit run src/demo.py
 ```
 
+To check the run, expect 180 synthetic readings, aggregated into 36 specimens. Each of six predictors produces 36 held-out predictions for each of two splits. That gives 432 prediction rows and 12 score rows, excluding headers.
+
 The notebook uses the same generator and evaluation functions. Open [friction_prediction.ipynb](notebooks/friction_prediction.ipynb) in a Python 3.12 notebook environment with the core requirements. The CLI writes three files under `results/demo/`.
 
 | File | Contents |
 |---|---|
 | `cross_validation.csv` | Pooled MAE, RMSE and R² plus mean training MAE across folds |
-| `predictions.csv` | Split, model, fold, specimen, observed and predicted values, and signed residual |
+| `predictions.csv` | Split, model, fold, specimen, observed and predicted values, and signed residual (observed minus predicted, in N) |
 | `model_comparison.png` | MAE across both tasks and agreement for the lowest geometry MAE |
+
+Compare the same model across the two splits. The specimen split fits 36 times on 35 specimens each. The geometry split fits 12 times on 33 specimens each. These counts apply to the demo.
 
 The mean training MAE is a diagnostic. It averages fold-level training errors, while the held-out metrics weight each specimen equally. A constant target yields a blank R². All model settings are fixed, including 100 trees for both ensembles and seed 42. Direct dependencies are pinned. Patch-level variation in system libraries can still affect rounding.
 
